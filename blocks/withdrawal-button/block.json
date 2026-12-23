@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "asai/withdrawal-button",
+	"version": "1.0.0",
+	"title": "EU Withdrawal Button",
+	"category": "woocommerce",
+	"textdomain": "asai-withdraw-eu",
+	"icon": "undo",
+	"description": "Permanently visible EU statutory contract withdrawal button (Directive (EU) 2023/2673).",
+	"keywords": [ "withdrawal", "eu", "contract", "crd" ],
+	"supports": {
+		"html": false,
+		"align": [ "left", "center", "right" ],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true
+		}
+	},
+	"attributes": {
+		"label": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"render": "file:./render.php"
+}

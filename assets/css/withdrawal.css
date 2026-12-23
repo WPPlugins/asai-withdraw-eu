@@ -1,0 +1,664 @@
+/**
+ * ASAI WithdrawEU — Cutting-Edge Modern UI
+ * Aesthetic inspired by Stripe / Linear / Vercel design systems.
+ * Pure CSS with micro-interactions, glassmorphism, refined typography, and accessible contrasts.
+ */
+
+:root {
+	--asai-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--asai-bg-surface: #ffffff;
+	--asai-bg-subtle: #f8fafc;
+	--asai-border: #e2e8f0;
+	--asai-border-hover: #cbd5e1;
+	--asai-border-focus: #3b82f6;
+	--asai-text-main: #0f172a;
+	--asai-text-muted: #64748b;
+	--asai-text-subtle: #94a3b8;
+	--asai-accent: #2563eb;
+	--asai-accent-hover: #1d4ed8;
+	--asai-accent-glow: rgba(37, 99, 235, 0.15);
+	--asai-danger: #ef4444;
+	--asai-danger-hover: #dc2626;
+	--asai-danger-subtle: #fef2f2;
+	--asai-success: #10b981;
+	--asai-success-subtle: #ecfdf5;
+	--asai-shadow-card: 0 20px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+	--asai-shadow-btn: 0 10px 15px -3px rgba(15, 23, 42, 0.12), 0 4px 6px -4px rgba(15, 23, 42, 0.08);
+	--asai-radius-lg: 16px;
+	--asai-radius-md: 10px;
+	--asai-radius-sm: 6px;
+}
+
+/* =========================================================================
+   Floating Trigger Pill Button (Glassmorphic & Plugin-Branded)
+   Positioned bottom-left by default so it never interferes with Back-to-Top buttons
+   ========================================================================= */
+
+.asai-wd-footer {
+	position: fixed;
+	bottom: 1.5rem;
+	left: 1.5rem;
+	z-index: 99990;
+	pointer-events: auto;
+}
+
+.asai-wd-footer--bottom-left {
+	left: 1.5rem;
+	right: auto;
+	bottom: 1.5rem;
+}
+
+.asai-wd-footer--bottom-right {
+	right: 1.5rem;
+	left: auto;
+	/* Elevate by 5.5rem (approx 88px) to safely clear theme back-to-top buttons */
+	bottom: 5.5rem;
+}
+
+.asai-wd-button {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.625rem;
+	padding: 0.45rem 1.125rem 0.45rem 0.5rem;
+	background: #090d16;
+	background: linear-gradient(135deg, #090d16 0%, #0f1e36 100%);
+	backdrop-filter: blur(14px);
+	-webkit-backdrop-filter: blur(14px);
+	color: #ffffff !important;
+	font-family: var(--asai-font);
+	font-size: 0.8125rem;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	border-radius: 9999px;
+	border: 1px solid rgba(56, 189, 248, 0.4);
+	text-decoration: none !important;
+	box-shadow: 0 10px 25px -5px rgba(2, 6, 23, 0.45), 0 0 18px rgba(56, 189, 248, 0.22);
+	transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.asai-wd-button-logo {
+	width: 26px;
+	height: 26px;
+	border-radius: 6px;
+	object-fit: cover;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+	border: 1px solid rgba(56, 189, 248, 0.35);
+	background: #081933;
+	display: block;
+	flex-shrink: 0;
+}
+
+.asai-wd-button-text {
+	color: #ffffff;
+	white-space: nowrap;
+}
+
+.asai-wd-button:hover {
+	background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+	color: #ffffff !important;
+	transform: translateY(-2px) scale(1.02);
+	box-shadow: 0 14px 28px -4px rgba(2, 6, 23, 0.55), 0 0 25px rgba(56, 189, 248, 0.45);
+	border-color: rgba(56, 189, 248, 0.85);
+}
+
+.asai-wd-button:focus-visible {
+	outline: 2px solid #38bdf8;
+	outline-offset: 3px;
+}
+
+/* =========================================================================
+   Container & Stepper
+   ========================================================================= */
+
+.asai-wd {
+	max-width: 680px;
+	margin: 2.5rem auto;
+	padding: 0 1rem;
+	font-family: var(--asai-font);
+	color: var(--asai-text-main);
+	-webkit-font-smoothing: antialiased;
+	box-sizing: border-box;
+}
+
+.asai-wd *,
+.asai-wd *::before,
+.asai-wd *::after {
+	box-sizing: border-box;
+}
+
+.asai-wd-step {
+	background: var(--asai-bg-surface);
+	border: 1px solid var(--asai-border);
+	border-radius: var(--asai-radius-lg);
+	padding: 2.25rem;
+	box-shadow: var(--asai-shadow-card);
+	position: relative;
+	overflow: hidden;
+}
+
+.asai-wd-step::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 3px;
+	background: linear-gradient(90deg, #3b82f6 0%, #6366f1 50%, #ec4899 100%);
+}
+
+/* Modern Stepper Header */
+.asai-wd-stepper {
+	display: flex;
+	align-items: center;
+	gap: 0.875rem;
+	margin-bottom: 1.5rem;
+}
+
+.asai-wd-header-logo {
+	width: 44px;
+	height: 44px;
+	border-radius: 10px;
+	box-shadow: 0 4px 12px rgba(8, 25, 51, 0.18);
+	border: 1px solid rgba(56, 189, 248, 0.35);
+	background: #081933;
+	object-fit: cover;
+	flex-shrink: 0;
+}
+
+.asai-wd-step-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	padding: 0.25rem 0.625rem;
+	background: var(--asai-bg-subtle);
+	border: 1px solid var(--asai-border);
+	border-radius: 9999px;
+	font-size: 0.75rem;
+	font-weight: 600;
+	color: var(--asai-accent);
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+}
+
+.asai-wd-step-badge::before {
+	content: "";
+	width: 6px;
+	height: 6px;
+	background: var(--asai-accent);
+	border-radius: 50%;
+	display: inline-block;
+}
+
+.asai-wd-step h2 {
+	margin: 0 0 0.5rem 0;
+	font-size: 1.625rem;
+	font-weight: 700;
+	letter-spacing: -0.025em;
+	color: var(--asai-text-main);
+	line-height: 1.25;
+}
+
+.asai-wd-step p.asai-wd-desc {
+	margin: 0 0 1.5rem 0;
+	font-size: 0.9375rem;
+	line-height: 1.55;
+	color: var(--asai-text-muted);
+}
+
+/* =========================================================================
+   Notices & Badges
+   ========================================================================= */
+
+.asai-wd-notice {
+	display: flex;
+	flex-direction: column;
+	gap: 0.375rem;
+	padding: 1rem 1.25rem;
+	border-radius: var(--asai-radius-md);
+	margin-bottom: 1.5rem;
+	font-size: 0.875rem;
+	line-height: 1.5;
+	background: var(--asai-bg-subtle);
+	border: 1px solid var(--asai-border);
+}
+
+.asai-wd-notice--error {
+	background: var(--asai-danger-subtle);
+	border-color: rgba(239, 68, 68, 0.25);
+	color: #991b1b;
+}
+
+.asai-wd-notice p {
+	margin: 0;
+}
+
+.asai-wd-notice a {
+	color: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+}
+
+/* Honeypot */
+.asai-wd-hp {
+	display: none !important;
+	position: absolute !important;
+	left: -9999px !important;
+}
+
+/* =========================================================================
+   Form Fields & Modern Inputs
+   ========================================================================= */
+
+.asai-wd-form {
+	margin: 0;
+}
+
+.asai-wd-field {
+	margin-bottom: 1.25rem;
+}
+
+.asai-wd-field label {
+	display: block;
+	font-weight: 600;
+	font-size: 0.8125rem;
+	letter-spacing: -0.01em;
+	margin-bottom: 0.375rem;
+	color: var(--asai-text-main);
+}
+
+.asai-wd-field input[type="text"],
+.asai-wd-field input[type="email"],
+.asai-wd-field select,
+.asai-wd-field textarea {
+	width: 100%;
+	padding: 0.6875rem 0.875rem;
+	background: #ffffff;
+	border: 1px solid var(--asai-border);
+	border-radius: var(--asai-radius-md);
+	font-family: inherit;
+	font-size: 0.9375rem;
+	color: var(--asai-text-main);
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+	outline: none;
+}
+
+.asai-wd-field input:focus,
+.asai-wd-field select:focus,
+.asai-wd-field textarea:focus {
+	border-color: var(--asai-border-focus);
+	box-shadow: 0 0 0 3px var(--asai-accent-glow);
+}
+
+.asai-wd-field small {
+	display: block;
+	font-size: 0.75rem;
+	color: var(--asai-text-muted);
+	margin-top: 0.375rem;
+}
+
+/* Logged-In Account Order Select */
+.asai-wd-form--account {
+	background: var(--asai-bg-subtle);
+	padding: 1.25rem;
+	border-radius: var(--asai-radius-md);
+	border: 1px solid var(--asai-border);
+	margin-bottom: 1.5rem;
+}
+
+.asai-wd-or {
+	display: flex;
+	align-items: center;
+	text-align: center;
+	margin: 1.75rem 0;
+	font-size: 0.75rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--asai-text-subtle);
+}
+
+.asai-wd-or::before,
+.asai-wd-or::after {
+	content: "";
+	flex: 1;
+	border-bottom: 1px solid var(--asai-border);
+}
+
+.asai-wd-or::before {
+	margin-right: 1rem;
+}
+
+.asai-wd-or::after {
+	margin-left: 1rem;
+}
+
+/* =========================================================================
+   Step 2 — Interactive Items Table & Cards
+   ========================================================================= */
+
+.asai-wd-items-wrapper {
+	border: 1px solid var(--asai-border);
+	border-radius: var(--asai-radius-md);
+	overflow: hidden;
+	margin: 1.5rem 0;
+	background: #ffffff;
+}
+
+.asai-wd-items {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.875rem;
+	margin: 0;
+}
+
+.asai-wd-items th {
+	background: var(--asai-bg-subtle);
+	padding: 0.75rem 1rem;
+	font-weight: 600;
+	font-size: 0.75rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--asai-text-muted);
+	border-bottom: 1px solid var(--asai-border);
+	text-align: left;
+}
+
+.asai-wd-items td {
+	padding: 1rem;
+	border-bottom: 1px solid var(--asai-border);
+	vertical-align: middle;
+}
+
+.asai-wd-items tr:last-child td {
+	border-bottom: none;
+}
+
+.asai-wd-items tr.asai-wd-row--selected {
+	background: #f0f7ff;
+}
+
+.asai-wd-row--disabled {
+	opacity: 0.55;
+	background: #fafafa;
+}
+
+.asai-wd-item-title {
+	font-weight: 600;
+	color: var(--asai-text-main);
+	display: block;
+}
+
+.asai-wd-item-sku {
+	font-size: 0.75rem;
+	color: var(--asai-text-muted);
+	font-family: monospace;
+}
+
+.asai-wd-exclusion {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	font-size: 0.75rem;
+	padding: 0.2rem 0.5rem;
+	border-radius: 4px;
+	margin-top: 0.35rem;
+	font-weight: 500;
+}
+
+.asai-wd-exclusion--hard {
+	background: #fef2f2;
+	color: #b91c1c;
+	border: 1px solid rgba(185, 28, 28, 0.2);
+}
+
+.asai-wd-exclusion--conditional {
+	background: #fffbeb;
+	color: #b45309;
+	border: 1px solid rgba(180, 83, 9, 0.2);
+}
+
+/* Tactile Stepper Control */
+.asai-wd-stepper-control {
+	display: inline-flex;
+	align-items: center;
+	border: 1px solid var(--asai-border);
+	border-radius: var(--asai-radius-sm);
+	background: #ffffff;
+	overflow: hidden;
+}
+
+.asai-wd-stepper-btn {
+	width: 30px;
+	height: 32px;
+	background: var(--asai-bg-subtle);
+	border: none;
+	cursor: pointer;
+	font-size: 1rem;
+	font-weight: 600;
+	color: var(--asai-text-main);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition: background 0.15s ease;
+}
+
+.asai-wd-stepper-btn:hover:not(:disabled) {
+	background: #e2e8f0;
+}
+
+.asai-wd-stepper-btn:disabled {
+	opacity: 0.3;
+	cursor: not-allowed;
+}
+
+.asai-wd-items input[type="number"] {
+	width: 42px;
+	height: 32px;
+	padding: 0;
+	border: none;
+	border-left: 1px solid var(--asai-border);
+	border-right: 1px solid var(--asai-border);
+	text-align: center;
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: var(--asai-text-main);
+	-moz-appearance: textfield;
+}
+
+.asai-wd-items input[type="number"]::-webkit-outer-spin-button,
+.asai-wd-items input[type="number"]::-webkit-inner-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+
+/* Live Summary */
+.asai-wd-summary {
+	background: #ecfdf5;
+	border: 1px solid #a7f3d0;
+	color: #065f46;
+	padding: 0.875rem 1.25rem;
+	border-radius: var(--asai-radius-md);
+	margin: 1.25rem 0;
+	font-size: 0.875rem;
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.asai-wd-summary::before {
+	content: "";
+	display: inline-block;
+	width: 14px;
+	height: 14px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23059669' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: center;
+	flex-shrink: 0;
+}
+
+/* Legal Declaration Box */
+.asai-wd-declaration {
+	font-size: 0.8125rem;
+	line-height: 1.5;
+	color: var(--asai-text-muted);
+	margin: 1.5rem 0 1rem 0;
+	padding: 0.875rem 1rem;
+	background: var(--asai-bg-subtle);
+	border-left: 3px solid var(--asai-accent);
+	border-radius: 0 var(--asai-radius-sm) var(--asai-radius-sm) 0;
+}
+
+/* =========================================================================
+   Buttons & CTAs
+   ========================================================================= */
+
+.asai-wd-submit {
+	width: 100%;
+	padding: 0.8125rem 1.5rem;
+	font-family: inherit;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	border-radius: var(--asai-radius-md);
+	border: none;
+	cursor: pointer;
+	transition: all 0.15s ease;
+	background: #0f172a !important;
+	color: #ffffff !important;
+	box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.1);
+}
+
+.asai-wd-submit:hover {
+	background: #1e293b !important;
+	transform: translateY(-1px);
+	box-shadow: 0 6px 12px -2px rgba(15, 23, 42, 0.15);
+}
+
+.asai-wd-confirm {
+	background: var(--asai-danger) !important;
+	box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.25);
+}
+
+.asai-wd-confirm:hover {
+	background: var(--asai-danger-hover) !important;
+	box-shadow: 0 6px 12px -2px rgba(239, 68, 68, 0.35);
+}
+
+/* Fallback & Trust Badges */
+.asai-wd-fallback {
+	margin-top: 1.75rem;
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--asai-border);
+	font-size: 0.8125rem;
+	color: var(--asai-text-muted);
+	text-align: center;
+}
+
+.asai-wd-fallback a {
+	color: var(--asai-accent);
+	text-decoration: underline;
+}
+
+.asai-wd-fallback a:hover {
+	color: var(--asai-accent-hover);
+}
+
+.asai-wd-icon {
+	display: inline-block;
+	vertical-align: -2px;
+	flex-shrink: 0;
+}
+
+.asai-wd-trust-row {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 1.25rem;
+	margin-top: 1rem;
+	font-size: 0.75rem;
+	color: var(--asai-text-subtle);
+}
+
+.asai-wd-trust-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	letter-spacing: 0.01em;
+}
+
+/* =========================================================================
+   Done / Success Screen
+   ========================================================================= */
+
+.asai-wd-done {
+	text-align: center;
+	padding: 3rem 2rem;
+}
+
+.asai-wd-done-icon {
+	width: 52px;
+	height: 52px;
+	background: #d1fae5;
+	color: #059669;
+	border-radius: 50%;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 1.5rem;
+	margin-bottom: 1.25rem;
+}
+
+.asai-wd-done code {
+	background: var(--asai-bg-subtle);
+	border: 1px solid var(--asai-border);
+	padding: 0.25rem 0.5rem;
+	border-radius: var(--asai-radius-sm);
+	font-size: 0.85em;
+	font-family: monospace;
+	color: var(--asai-text-main);
+}
+
+.asai-wd-done-items {
+	list-style: none;
+	padding: 0;
+	margin: 1.25rem auto;
+	max-width: 400px;
+	text-align: left;
+	background: var(--asai-bg-subtle);
+	border-radius: var(--asai-radius-md);
+	border: 1px solid var(--asai-border);
+}
+
+.asai-wd-done-items li {
+	padding: 0.625rem 1rem;
+	border-bottom: 1px solid var(--asai-border);
+	font-size: 0.875rem;
+}
+
+.asai-wd-done-items li:last-child {
+	border-bottom: none;
+}
+
+@media print {
+	.asai-wd-footer,
+	.asai-wd-print,
+	nav,
+	header,
+	footer {
+		display: none !important;
+	}
+	.asai-wd {
+		max-width: 100%;
+		margin: 0;
+		padding: 0;
+	}
+	.asai-wd-step {
+		border: none;
+		box-shadow: none;
+		padding: 0;
+	}
+	.asai-wd-step::before {
+		display: none;
+	}
+}

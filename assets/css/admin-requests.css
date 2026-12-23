@@ -1,0 +1,264 @@
+/* ASAI WithdrawEU — Admin Declarations Vault, Live Countdown Clock & Deadline Alerts */
+
+.asai-wd-deadline-panel {
+	background: #ffffff;
+	border: 1px solid #cbd5e1;
+	border-radius: 10px;
+	padding: 16px 20px;
+	margin: 14px 0 16px 0;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.asai-wd-deadline-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin-bottom: 12px;
+}
+
+.asai-wd-deadline-title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	font-size: 13.5px;
+	font-weight: 700;
+	color: #0f172a;
+}
+
+.asai-wd-live-clock {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 3px 10px;
+	border-radius: 9999px;
+	background: #0f172a;
+	color: #e2e8f0;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-size: 11.5px;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+}
+
+.asai-wd-live-dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: #38bdf8;
+	box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.28);
+	animation: asaiWdPulse 2s infinite ease-in-out;
+}
+
+@keyframes asaiWdPulse {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0.35; }
+}
+
+.asai-wd-deadline-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+	gap: 12px;
+}
+
+.asai-wd-deadline-card {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 12px 14px;
+	border-radius: 8px;
+	border: 1px solid #e2e8f0;
+	background: #f8fafc;
+	text-decoration: none;
+	color: inherit;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+}
+
+.asai-wd-deadline-card:hover,
+.asai-wd-deadline-card:focus {
+	border-color: #94a3b8;
+	box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+	color: inherit;
+}
+
+.asai-wd-deadline-card.is-selected {
+	box-shadow: 0 0 0 2px #0f172a;
+}
+
+.asai-wd-deadline-card--overdue.has-items {
+	background: #fef2f2;
+	border-color: #fca5a5;
+}
+
+.asai-wd-deadline-card--impending.has-items {
+	background: #fffbeb;
+	border-color: #fcd34d;
+}
+
+.asai-wd-deadline-card--active.has-items {
+	background: #f0fdf4;
+	border-color: #86efac;
+}
+
+.asai-wd-deadline-card-meta {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.asai-wd-deadline-card-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 12px;
+	font-weight: 700;
+	color: #1e293b;
+}
+
+.asai-wd-deadline-card-sub {
+	font-size: 11px;
+	color: #64748b;
+}
+
+.asai-wd-deadline-count {
+	font-size: 20px;
+	font-weight: 800;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+	color: #0f172a;
+}
+
+.asai-wd-deadline-card--overdue.has-items .asai-wd-deadline-count,
+.asai-wd-deadline-card--overdue.has-items .asai-wd-deadline-card-label {
+	color: #b91c1c;
+}
+
+.asai-wd-deadline-card--impending.has-items .asai-wd-deadline-count,
+.asai-wd-deadline-card--impending.has-items .asai-wd-deadline-card-label {
+	color: #b45309;
+}
+
+.asai-wd-deadline-card--active.has-items .asai-wd-deadline-count,
+.asai-wd-deadline-card--active.has-items .asai-wd-deadline-card-label {
+	color: #15803d;
+}
+
+.asai-wd-alert-banner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-top: 12px;
+	padding: 11px 14px;
+	border-radius: 8px;
+	font-size: 12.5px;
+	line-height: 1.45;
+}
+
+.asai-wd-alert-banner--overdue {
+	background: #fef2f2;
+	border: 1px solid #f87171;
+	border-left: 4px solid #dc2626;
+	color: #991b1b;
+}
+
+.asai-wd-alert-banner--impending {
+	background: #fffbeb;
+	border: 1px solid #fbbf24;
+	border-left: 4px solid #d97706;
+	color: #92400e;
+}
+
+.asai-wd-alert-banner-body {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+}
+
+.asai-wd-cd-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	margin-top: 4px;
+	padding: 2px 8px;
+	border-radius: 9999px;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.4;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.asai-wd-cd--active {
+	background: #f0fdf4;
+	color: #15803d;
+	border: 1px solid #bbf7d0;
+}
+
+.asai-wd-cd--impending {
+	background: #fffbeb;
+	color: #b45309;
+	border: 1px solid #fde68a;
+}
+
+.asai-wd-cd--overdue {
+	background: #fef2f2;
+	color: #b91c1c;
+	border: 1px solid #fca5a5;
+}
+
+.asai-wd-cd--resolved {
+	background: #f1f5f9;
+	color: #475569;
+	border: 1px solid #cbd5e1;
+}
+
+.asai-wd-timely-pill {
+	display: inline-block;
+	margin-top: 4px;
+	padding: 1px 7px;
+	font-size: 10.5px;
+	font-weight: 600;
+	border-radius: 9999px;
+}
+
+.asai-wd-timely-pill--yes {
+	background: #f0fdf4;
+	color: #15803d;
+	border: 1px solid #bbf7d0;
+}
+
+.asai-wd-timely-pill--no {
+	background: #fffbeb;
+	color: #b45309;
+	border: 1px solid #fde68a;
+}
+
+.asai-wd-filter-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 10px 0 12px 0;
+}
+
+.asai-wd-filter-form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+.asai-wd-requests-table th {
+	white-space: nowrap;
+}
+
+.asai-wd-requests-table td {
+	vertical-align: top;
+	word-break: normal;
+	overflow-wrap: break-word;
+}
+
